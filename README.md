@@ -12,48 +12,62 @@ SmartScreen is a **two-stage platform** that combines developer learning with AI
 The platform eliminates resume bias, prevents coding test cheating through reasoning-based interviews, and creates a fair, skill-based evaluation ecosystem.
 
 ## 🏗️ System Architecture
-
 ```mermaid
-graph TD
-    A[Student User] -->|Creates Profile| B[SkillForge Platform]
-    R[Recruiter User] -->|Creates Account| C[Recruiter Dashboard]
-    
-    B -->|Practice Tasks| D[AI Learning Agent]
-    D -->|Personalized Feedback| B
-    B -->|Track Readiness| E[Skill Readiness Score]
-    
-    R -->|Posts Job Description| F[Job Listing]
-    F -->|Visible to All| A
-    
-    A -->|Submit Application| G[Application Submission]
-    G -->|Resume, GitHub, LeetCode| H[Application Storage]
-    
-    H -->|Trigger| I[Round 1: AI Interview]
-    
-    I -->|Task Generation| J[AI Task Generator]
-    J -->|Generate Interview Questions| K[AI Interview Agent]
-    K -->|Voice Interview Interaction| L{AI Evaluators}
-    
-    L -->|Evaluate| M[Technical Evaluator]
-    L -->|Evaluate| N[Communication Evaluator]
-    L -->|Evaluate| O[Problem Solving Evaluator]
-    
-    M -->|Technical Reasoning Score| P[Score Aggregator]
-    N -->|Communication Score| P
-    O -->|Problem Solving Score| P
-    
-    P -->|System Design Score| Q[Readiness Report]
-    P -->|Overall Fit Score| Q
-    
-    Q -->|Present to Recruiter| C
-    
-    C -->|Review Report| R
-    R -->|Round 2: Interview Decision| S{Recruiter Decision}
-    
-    S -->|Rejected| A
-    S -->|Selected| T[Candidate Shortlist]
-    T -->|Proceed to| U[Final Hiring]
+flowchart TD
+    subgraph INPUT["📊 INPUT LAYER"]
+        I1["👨‍💻 Student<br>Profile"] 
+        I2["📝 Resume &<br>GitHub"]
+        I3["🎤 Skill<br>Data"]
+    end
+
+    subgraph LEARNING["🎓 LEARNING PATH"]
+        L1["📚 Practice<br>Tasks"]
+    end
+
+    subgraph JOB["💼 JOB POSTING"]
+        J1["🏢 Recruiter<br>Posts Job"]
+    end
+
+    subgraph DATA["⚙️ DATA PROCESSING"]
+        D1["Profile<br>Analysis"]
+        D2["Feature<br>Extraction"]
+    end
+
+    subgraph AI_STAGE["🤖 AI EVALUATION LAYER"]
+        A1["🧠 Technical<br>Reasoning"]
+        A2["💬 Communication<br>Clarity"]
+        A3["🔧 Problem<br>Solving"]
+    end
+
+    subgraph AGGREGATE["📊 AGGREGATION"]
+        A4["✨ Score<br>Combiner"]
+    end
+
+    subgraph OUTPUT["📈 OUTPUT LAYER"]
+        O1["📋 Readiness<br>Report"]
+        O2["👔 Recruiter<br>Decision"]
+    end
+
+    I1 & I2 & I3 --> D1
+    L1 & J1 --> D1
+    D1 --> D2
+    D2 --> A1
+    D2 --> A2
+    D2 --> A3
+    A1 --> A4
+    A2 --> A4
+    A3 --> A4
+    A4 --> O1 & O2
+
+    style INPUT fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
+    style LEARNING fill:#fff9c4,stroke:#f57f17,stroke-width:2px,color:#bf360c
+    style JOB fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px,color:#4a148c
+    style DATA fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1
+    style AI_STAGE fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#bf360c
+    style AGGREGATE fill:#ffe0b2,stroke:#e65100,stroke-width:2px,color:#bf360c
+    style OUTPUT fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
 ```
+
 
 ## 🔄 Complete Workflow
 
